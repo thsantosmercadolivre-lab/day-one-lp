@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Day One · Estratégia Humanizada</title>
+<meta name="description" content="Um dia inteiro comigo pra assentar a base do seu posicionamento. Não é dica de conteúdo. É o dia de fundação do seu negócio nas redes." />
+<meta property="og:title" content="Day One · Estratégia Humanizada" />
+<meta property="og:description" content="Negócio sério se constrói. E construção começa por um dia de fundação." />
+<meta property="og:type" content="website" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --bg:       #0B0F0D;   /* preto esverdeado */
+    --panel:    #141B17;   /* card base */
+    --panel2:   #1B241E;   /* card destaque */
+    --military: #3D5443;   /* verde militar */
+    --military2:#2A3B30;   /* verde militar escuro */
+    --accent:   #C9A84C;   /* dourado (mantido — âncora com a bio) */
+    --accent2:  #E8C76A;
+    --text:     #FFFFFF;
+    --muted:    #8A8F88;   /* cinza com toque verde */
+    --border:   #233028;   /* borda verde profundo */
+    --danger:   #A52A2A;   /* vermelho seco, editorial */
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  html, body{ background:var(--bg); }
+  body{
+    font-family:'Inter', system-ui, sans-serif;
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  .display{ font-family:'Playfair Display', serif; }
+
+  /* ---------- layout ---------- */
+  .wrap{
+    position:relative;
+    max-width:920px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+  .wrap.narrow{ max-width:760px; }
+  .wrap.wide{ max-width:1100px; }
+  section{ position:relative; }
+
+  /* vignette / atmosphere */
+  .vignette::before{
+    content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(201,168,76,0.06), transparent 60%),
+      radial-gradient(ellipse 70% 45% at 50% 35%, rgba(61,84,67,0.10), transparent 65%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(0,0,0,0.6), transparent 50%);
+  }
+
+  /* ---------- eyebrow / labels ---------- */
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:6px 14px; border-radius:999px;
+    border:1px solid rgba(201,168,76,0.3);
+    background:rgba(201,168,76,0.06);
+    font-size:11px; letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--accent); font-weight:500;
+  }
+  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--accent); }
+  .pulse{ animation:pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1} 50%{opacity:.35} }
+
+  .divider{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    margin:14px 0;
+  }
+  .divider .line{ height:1px; width:48px; }
+  .divider .l1{ background:linear-gradient(to right, transparent, rgba(201,168,76,.6)); }
+  .divider .l2{ background:linear-gradient(to left, transparent, rgba(201,168,76,.6)); }
+  .divider svg{ width:9px; height:9px; color:var(--accent); }
+
+  /* ---------- hero ---------- */
+  .hero{ padding:72px 0 64px; text-align:center; }
+  .hero-morph{
+    position:relative; height:88px; margin:26px 0 4px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  @media(min-width:640px){ .hero-morph{ height:120px; } }
+  .gooey-stage{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; filter:url(#threshold); }
+  .gooey{
+    position:absolute; white-space:nowrap; text-align:center;
+    font-family:'Playfair Display', serif; font-weight:600; letter-spacing:-0.02em;
+    font-size:2.1rem; line-height:1.05; color:var(--text);
+  }
+  @media(min-width:640px){ .gooey{ font-size:3rem; } }
+  .gooey .gold{ color:var(--accent); }
+
+  .hero-sub{
+    font-family:'Playfair Display', serif; font-style:italic;
+    font-size:1.05rem; color:rgba(255,255,255,.85);
+    max-width:34ch; margin:18px auto 0; line-height:1.5;
+  }
+  @media(min-width:640px){ .hero-sub{ font-size:1.25rem; } }
+
+  .hero-context{ font-size:.95rem; color:var(--muted); max-width:46ch; margin:22px auto 0; }
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:16px 32px; border-radius:999px;
+    font-size:.95rem; font-weight:600; letter-spacing:.01em;
+    cursor:pointer; text-decoration:none; border:none;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg, var(--accent), var(--accent2));
+    color:#0A0A0A;
+    box-shadow:0 8px 30px rgba(201,168,76,.25);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 12px 40px rgba(201,168,76,.4); }
+  .btn-ghost{
+    background:transparent; color:var(--text);
+    border:1px solid var(--border);
+  }
+  .btn-ghost:hover{ border-color:var(--accent); background:var(--panel2); }
+  .hero-cta{ margin-top:36px; display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
+
+  /* ---------- section heads ---------- */
+  .sec{ padding:64px 0; }
+  .sec-head{ text-align:center; margin-bottom:44px; }
+  .sec-title{
+    font-family:'Playfair Display', serif; font-weight:600;
+    font-size:1.9rem; line-height:1.2; margin-top:14px;
+  }
+  @media(min-width:640px){ .sec-title{ font-size:2.4rem; } }
+  .sec-title .gold{ color:var(--accent); }
+
+  /* prose blocks */
+  .prose{ max-width:60ch; margin:0 auto; }
+  .prose p{ color:rgba(255,255,255,.82); margin-bottom:20px; font-size:1.05rem; }
+  .prose p.lead{ font-size:1.2rem; color:var(--text); }
+  .prose strong{ color:var(--text); font-weight:600; }
+  .prose .gold{ color:var(--accent); font-weight:500; }
+
+  /* ---------- dores (porão) ---------- */
+  .dores{ display:flex; flex-direction:column; gap:18px; max-width:62ch; margin:0 auto; }
+  .dor{
+    position:relative; border:1px solid var(--border); border-radius:18px;
+    padding:26px 26px 26px 30px; background:var(--panel);
+    overflow:hidden; transition:border-color .25s ease, transform .25s ease;
+  }
+  .dor:hover{ border-color:rgba(201,168,76,.4); transform:translateY(-2px); }
+  .dor::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:3px; }
+  .dor-1::before{ background:var(--military); opacity:.85; }
+  .dor-2::before{ background:var(--accent); opacity:.75; }
+  .dor-3::before{ background:var(--danger); }
+  .dor-tag{
+    font-size:11px; letter-spacing:.18em; text-transform:uppercase; font-weight:600;
+    color:var(--accent); margin-bottom:8px; display:flex; align-items:center; gap:8px;
+  }
+  .dor-3 .dor-tag{ color:var(--danger); }
+  .dor-depth{ font-size:10px; color:var(--muted); letter-spacing:.1em; }
+  .dor-depth::before{ content:"·"; margin:0 .5em; opacity:.6; }
+  .dor h3{ font-family:'Playfair Display', serif; font-size:1.25rem; font-weight:500; margin-bottom:8px; }
+  .dor p{ color:rgba(255,255,255,.72); font-size:.98rem; }
+  .dor .quote{ font-style:italic; color:rgba(255,255,255,.9); }
+
+  .dores-note{ text-align:center; color:var(--muted); font-size:.9rem; margin-top:24px; max-width:50ch; margin-left:auto; margin-right:auto; }
+
+  /* ---------- criterios (solução ideal) ---------- */
+  .criterios{ max-width:60ch; margin:0 auto; display:flex; flex-direction:column; gap:16px; }
+  .criterio{ display:flex; gap:16px; align-items:flex-start; }
+  .criterio .check{
+    flex-shrink:0; width:26px; height:26px; border-radius:50%;
+    border:1px solid rgba(61,84,67,.7); background:rgba(61,84,67,.18);
+    display:flex; align-items:center; justify-content:center; margin-top:3px;
+  }
+  .criterio .check svg{ width:13px; height:13px; color:var(--accent2); }
+  .criterio p{ color:rgba(255,255,255,.85); font-size:1.05rem; }
+  .criterio strong{ color:var(--text); }
+
+  /* ---------- contraste ---------- */
+  .contraste{ max-width:64ch; margin:0 auto; border:1px solid var(--border); border-radius:18px; overflow:hidden; }
+  .contraste-row{ display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid var(--border); }
+  .contraste-row:last-child{ border-bottom:none; }
+  .contraste-row.head{ background:var(--military2); }
+  .contraste-cell{ padding:16px 18px; font-size:.92rem; }
+  .contraste-cell.old{ color:var(--muted); border-right:1px solid var(--border); background:rgba(0,0,0,.18); }
+  .contraste-cell.new{ color:var(--text); background:rgba(61,84,67,.10); }
+  .contraste-row.head .contraste-cell{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; }
+  .contraste-row.head .old{ color:var(--muted); }
+  .contraste-row.head .new{ color:var(--accent); }
+
+  /* ---------- timeline do dia ---------- */
+  .timeline{ max-width:64ch; margin:0 auto; position:relative; }
+  .timeline::before{
+    content:""; position:absolute; left:19px; top:8px; bottom:8px; width:2px;
+    background:linear-gradient(to bottom, rgba(61,84,67,.9), rgba(201,168,76,.5));
+  }
+  .tl-block{ position:relative; padding-left:60px; margin-bottom:36px; }
+  .tl-block:last-child{ margin-bottom:0; }
+  .tl-dot{
+    position:absolute; left:8px; top:2px; width:24px; height:24px; border-radius:50%;
+    background:var(--military2); border:2px solid var(--accent);
+    display:flex; align-items:center; justify-content:center;
+    font-size:10px; font-weight:700; color:var(--accent);
+  }
+  .tl-time{ font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); font-weight:600; margin-bottom:4px; }
+  .tl-title{ font-family:'Playfair Display', serif; font-size:1.3rem; font-weight:500; margin-bottom:6px; }
+  .tl-desc{ color:rgba(255,255,255,.72); font-size:.98rem; }
+
+  /* ---------- entregáveis ---------- */
+  .leva{
+    max-width:64ch; margin:40px auto 0;
+    border:1px solid rgba(201,168,76,.25); border-radius:22px;
+    background:linear-gradient(160deg, var(--panel), var(--bg));
+    padding:36px 30px; position:relative; overflow:hidden;
+  }
+  .leva::after{
+    content:""; position:absolute; top:-60px; right:-60px; width:160px; height:160px;
+    border-radius:50%; background:rgba(201,168,76,.1); filter:blur(50px);
+  }
+  .leva-head{ text-align:center; margin-bottom:28px; position:relative; }
+  .leva-head h3{ font-family:'Playfair Display', serif; font-size:1.5rem; font-weight:600; }
+  .leva-head p{ color:var(--muted); font-size:.92rem; margin-top:6px; }
+  .leva-grid{ display:grid; grid-template-columns:1fr; gap:18px; }
+  @media(min-width:680px){ .leva-grid{ grid-template-columns:1fr 1fr; gap:20px 28px; } }
+  .leva-item{
+    display:flex; gap:14px; align-items:flex-start;
+    padding:14px 14px 14px 12px; border-radius:12px;
+    transition:background .25s ease;
+  }
+  .leva-item:hover{ background:rgba(61,84,67,.10); }
+  .leva-item .ic{
+    flex-shrink:0; width:28px; height:28px; border-radius:8px;
+    background:rgba(201,168,76,.12); border:1px solid rgba(201,168,76,.25);
+    display:flex; align-items:center; justify-content:center; margin-top:2px;
+  }
+  .leva-item .ic svg{ width:13px; height:13px; color:var(--accent); }
+  .leva-item .leva-text{ display:flex; flex-direction:column; gap:4px; min-width:0; }
+  .leva-item .leva-title{ font-size:.95rem; font-weight:600; color:var(--text); line-height:1.3; }
+  .leva-item .leva-desc{ font-size:.84rem; color:rgba(255,255,255,.6); line-height:1.45; }
+
+  .equipe-note{
+    max-width:60ch; margin:28px auto 0; text-align:center;
+    border:1px dashed rgba(201,168,76,.3); border-radius:14px;
+    padding:18px 22px; color:rgba(255,255,255,.8); font-size:.98rem;
+  }
+  .equipe-note strong{ color:var(--accent); }
+
+  /* ---------- oferta / captura ---------- */
+  .oferta{ text-align:center; padding:72px 0 64px; }
+  .oferta .sec-title{ margin-bottom:18px; }
+  .oferta .prose{ margin-bottom:32px; }
+  .oferta-card{
+    max-width:52ch; margin:0 auto;
+    border:1px solid rgba(201,168,76,.3); border-radius:22px;
+    background:linear-gradient(160deg, var(--panel2), var(--bg));
+    padding:40px 30px;
+  }
+  .oferta-card .small{ font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+  .oferta-card h3{ font-family:'Playfair Display', serif; font-size:1.6rem; font-weight:600; margin-bottom:10px; }
+  .oferta-card p{ color:rgba(255,255,255,.78); margin-bottom:28px; font-size:1.02rem; }
+
+  /* form */
+  .form{ display:flex; flex-direction:column; gap:12px; max-width:380px; margin:0 auto; }
+  .form input{
+    width:100%; padding:15px 18px; border-radius:12px;
+    background:var(--bg); border:1px solid var(--border);
+    color:var(--text); font-family:inherit; font-size:.95rem;
+    transition:border-color .2s ease;
+  }
+  .form input::placeholder{ color:var(--muted); }
+  .form input:focus{ outline:none; border-color:var(--accent); }
+  .form .btn-primary{ width:100%; justify-content:center; margin-top:4px; }
+  .form-note{ font-size:.82rem; color:var(--muted); margin-top:14px; }
+
+  /* ---------- faq ---------- */
+  .faq{ max-width:62ch; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
+  .faq-item{ border:1px solid var(--border); border-radius:14px; background:var(--panel); overflow:hidden; }
+  .faq-q{
+    width:100%; text-align:left; padding:20px 22px; background:none; border:none;
+    color:var(--text); font-family:inherit; font-size:1.02rem; font-weight:500;
+    cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:16px;
+  }
+  .faq-q .plus{ color:var(--accent); font-size:1.3rem; flex-shrink:0; transition:transform .25s ease; }
+  .faq-item.open .faq-q .plus{ transform:rotate(45deg); }
+  .faq-a{ max-height:0; overflow:hidden; transition:max-height .3s ease; }
+  .faq-a p{ padding:0 22px 20px; color:rgba(255,255,255,.72); font-size:.96rem; }
+  .faq-item.open .faq-a{ max-height:260px; }
+
+  /* ---------- footer ---------- */
+  footer{ padding:56px 0 48px; text-align:center; border-top:1px solid var(--border); margin-top:40px; }
+  footer .fline{ width:40px; height:1px; background:var(--border); margin:0 auto 20px; }
+  footer .fmanifesto{ font-family:'Playfair Display', serif; font-style:italic; color:rgba(255,255,255,.7); font-size:1rem; max-width:36ch; margin:0 auto 22px; }
+  footer .fsig{ font-size:12px; color:var(--muted); letter-spacing:.04em; }
+  footer .fsig .name{ color:var(--accent); }
+
+  /* ---------- VSL — formato Reels (9:16) ---------- */
+  .vsl-section{ padding:48px 0 32px; }
+  .vsl-wrap{
+    max-width:720px; margin:0 auto;
+    display:grid; grid-template-columns:1fr; gap:32px; align-items:center;
+  }
+  @media(min-width:760px){
+    .vsl-wrap{ grid-template-columns:5fr 7fr; gap:48px; }
+  }
+  .vsl-frame{
+    position:relative; width:100%; max-width:300px; margin:0 auto;
+    aspect-ratio:9/16; border-radius:28px; overflow:hidden;
+    background:linear-gradient(160deg, var(--panel2), #000);
+    border:1px solid rgba(201,168,76,.22);
+    box-shadow:
+      0 30px 60px -20px rgba(0,0,0,.7),
+      0 0 0 8px rgba(20,27,23,.6),
+      0 0 60px -10px rgba(201,168,76,.12);
+  }
+  .vsl-frame::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:18px; z-index:3;
+    background:#000; border-radius:0 0 14px 14px;
+    width:36%; margin:0 auto;
+  }
+  .vsl-frame::after{
+    content:""; position:absolute; inset:0; pointer-events:none; z-index:2;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 30%, rgba(201,168,76,.08), transparent 60%),
+      linear-gradient(180deg, transparent 50%, rgba(0,0,0,.45) 100%);
+  }
+  .vsl-frame video, .vsl-frame iframe{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border:0;
+  }
+  .vsl-placeholder{
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:16px; z-index:1;
+    color:rgba(255,255,255,.85); text-align:center; padding:0 24px;
+  }
+  .vsl-play{
+    width:72px; height:72px; border-radius:50%;
+    background:linear-gradient(135deg, var(--accent), var(--accent2));
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 12px 30px rgba(201,168,76,.35);
+    cursor:pointer; transition:transform .25s ease, box-shadow .25s ease;
+    border:none; color:#0A0A0A;
+  }
+  .vsl-play:hover{ transform:scale(1.06); box-shadow:0 16px 40px rgba(201,168,76,.5); }
+  .vsl-play svg{ width:26px; height:26px; margin-left:3px; }
+  .vsl-placeholder .hint{
+    font-family:'Playfair Display', serif; font-style:italic;
+    font-size:.95rem; color:rgba(255,255,255,.7); max-width:24ch; line-height:1.5;
+  }
+  .vsl-placeholder .tag{
+    font-size:9.5px; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--accent); font-weight:600;
+    border:1px solid rgba(201,168,76,.3); padding:5px 11px; border-radius:999px;
+    background:rgba(11,15,13,.5); backdrop-filter:blur(6px);
+  }
+  .vsl-frame .vsl-corner{
+    position:absolute; z-index:4; pointer-events:none;
+    width:34px; height:34px; border:1px solid rgba(201,168,76,.45);
+  }
+  .vsl-frame .vsl-corner.tl{ top:30px; left:14px; border-width:1px 0 0 1px; }
+  .vsl-frame .vsl-corner.br{ bottom:14px; right:14px; border-width:0 1px 1px 0; }
+
+  .vsl-text .eyebrow{ margin-bottom:14px; }
+  .vsl-text h2{
+    font-family:'Playfair Display', serif; font-weight:600;
+    font-size:1.7rem; line-height:1.2; margin:0 0 18px;
+  }
+  @media(min-width:640px){ .vsl-text h2{ font-size:2.1rem; } }
+  .vsl-text h2 .gold{ color:var(--accent); }
+  .vsl-text p{ color:rgba(255,255,255,.8); font-size:1rem; line-height:1.6; margin-bottom:14px; }
+  .vsl-text .vsl-meta{
+    display:inline-flex; align-items:center; gap:10px; margin-top:6px;
+    font-size:.82rem; color:var(--muted); letter-spacing:.04em;
+  }
+  .vsl-text .vsl-meta .dot{ width:5px; height:5px; border-radius:50%; background:var(--accent); }
+
+  /* ---------- especialista (sobre o Thiago) ---------- */
+  .especialista{ max-width:880px; margin:0 auto; }
+  .esp-grid{
+    display:grid; grid-template-columns:1fr; gap:28px; align-items:center;
+    justify-items:center;
+  }
+  @media(min-width:760px){
+    .esp-grid{ grid-template-columns:4fr 8fr; gap:44px; justify-items:stretch; }
+  }
+  .esp-photo{
+    position:relative; aspect-ratio:1/1; border-radius:18px; overflow:hidden;
+    background:var(--panel); border:1px solid var(--border);
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.6), 0 0 0 1px rgba(201,168,76,.05);
+    width:100%; max-width:340px;
+  }
+  .esp-photo::before{
+    content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(201,168,76,.08), transparent 55%),
+      linear-gradient(180deg, transparent 55%, rgba(11,15,13,.7) 100%);
+  }
+  .esp-photo::after{
+    content:""; position:absolute; inset:-1px; border-radius:18px; pointer-events:none; z-index:3;
+    border:1px solid rgba(201,168,76,.18);
+  }
+  .esp-photo img{
+    width:100%; height:100%; object-fit:cover; object-position:center 28%;
+    filter:contrast(1.08) saturate(.85) brightness(.96);
+    transition:filter .6s ease, transform .8s ease;
+  }
+  .esp-photo:hover img{ filter:contrast(1.12) saturate(.95) brightness(1); transform:scale(1.03); }
+  .esp-photo .esp-tag{
+    position:absolute; left:16px; bottom:16px; z-index:4;
+    font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent);
+    background:rgba(11,15,13,.7); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+    padding:8px 14px; border-radius:999px; border:1px solid rgba(201,168,76,.35);
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .esp-photo .esp-tag .dot{ width:5px; height:5px; border-radius:50%; background:var(--accent); animation:pulse 2.4s ease-in-out infinite; }
+  .esp-photo .esp-frame-line{
+    position:absolute; z-index:4; pointer-events:none;
+    width:42px; height:42px; border-color:rgba(201,168,76,.5); border-style:solid;
+  }
+  .esp-photo .esp-frame-line.tl{ top:14px; left:14px; border-width:1px 0 0 1px; }
+  .esp-photo .esp-frame-line.br{ bottom:14px; right:14px; border-width:0 1px 1px 0; }
+  .esp-text h2.sec-title{ text-align:left; margin-top:14px; font-size:1.7rem; }
+  @media(min-width:640px){ .esp-text h2.sec-title{ font-size:2.1rem; } }
+  .esp-text .prose{ max-width:none; margin:24px 0 0; }
+  .esp-text .prose p{ font-size:1rem; margin-bottom:16px; }
+  .esp-text .prose .quote{
+    font-family:'Playfair Display', serif; font-style:italic;
+    font-size:1.1rem; color:rgba(255,255,255,.92);
+    border-left:2px solid var(--military); padding-left:18px; margin:8px 0 18px;
+  }
+  .esp-text .eyebrow{ margin-bottom:0; }
+
+  /* ---------- prova social (carrossel) ---------- */
+  .prova{ max-width:1040px; margin:0 auto; position:relative; }
+  .prova-viewport{
+    overflow:hidden; padding:8px 4px 24px;
+    -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+    mask-image:linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  }
+  .prova-track{
+    display:flex; gap:20px; scroll-snap-type:x mandatory;
+    overflow-x:auto; scroll-behavior:smooth;
+    scrollbar-width:none; -ms-overflow-style:none;
+    padding:4px 6px;
+  }
+  .prova-track::-webkit-scrollbar{ display:none; }
+  .prova-card{
+    position:relative; flex:0 0 88%; max-width:400px;
+    scroll-snap-align:center;
+    border:1px solid var(--border); border-radius:20px;
+    background:linear-gradient(160deg, var(--panel), rgba(11,15,13,.4));
+    padding:0 0 28px; display:flex; flex-direction:column;
+    transition:border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+    overflow:hidden;
+  }
+  @media(min-width:680px){ .prova-card{ flex:0 0 calc(50% - 10px); } }
+  @media(min-width:1000px){ .prova-card{ flex:0 0 calc(33.333% - 14px); } }
+  .prova-card:hover{
+    border-color:rgba(201,168,76,.4); transform:translateY(-4px);
+    box-shadow:0 24px 50px -20px rgba(0,0,0,.7);
+  }
+  .prova-card:hover .prova-photo img{ transform:scale(1.04); filter:contrast(1.08) saturate(.95) brightness(1); }
+
+  .prova-photo{
+    position:relative; width:100%; aspect-ratio:4/3; overflow:hidden;
+    background:var(--military2);
+  }
+  .prova-photo::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(180deg, transparent 40%, rgba(11,15,13,.85) 100%);
+  }
+  .prova-photo img{
+    width:100%; height:100%; object-fit:cover; object-position:center 20%;
+    filter:contrast(1.05) saturate(.85) brightness(.93);
+    transition:transform .6s ease, filter .6s ease;
+  }
+  .prova-photo .prova-tag{
+    position:absolute; top:14px; left:14px; z-index:2;
+    font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent);
+    background:rgba(11,15,13,.7); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+    padding:6px 11px; border-radius:999px; border:1px solid rgba(201,168,76,.3);
+    font-weight:600;
+  }
+  .prova-photo .prova-name-overlay{
+    position:absolute; left:18px; right:18px; bottom:14px; z-index:2;
+  }
+  .prova-photo .prova-name-overlay .name{
+    font-family:'Playfair Display', serif; font-weight:600;
+    font-size:1.15rem; color:#fff; line-height:1.15;
+  }
+  .prova-photo .prova-name-overlay .seg{
+    font-size:.78rem; color:var(--accent2); margin-top:4px;
+    letter-spacing:.02em; line-height:1.3;
+  }
+
+  .prova-body{ padding:22px 24px 0; position:relative; }
+  .prova-body .mark{
+    position:absolute; top:-2px; left:22px; font-family:'Playfair Display', serif;
+    font-size:4rem; line-height:1; color:rgba(201,168,76,.18); font-weight:700;
+    pointer-events:none;
+  }
+  .prova-quote{
+    font-family:'Playfair Display', serif; font-style:italic;
+    color:rgba(255,255,255,.92); font-size:1rem; line-height:1.6;
+    position:relative; z-index:1; padding-left:18px;
+    border-left:2px solid rgba(61,84,67,.7);
+  }
+
+  /* controles do carrossel */
+  .prova-controls{
+    display:flex; justify-content:center; align-items:center; gap:20px;
+    margin-top:24px;
+  }
+  .prova-arrow{
+    width:42px; height:42px; border-radius:50%;
+    border:1px solid var(--border); background:var(--panel);
+    color:var(--accent); cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:border-color .25s ease, background .25s ease, transform .25s ease;
+  }
+  .prova-arrow:hover{ border-color:var(--accent); background:var(--military2); transform:translateY(-1px); }
+  .prova-arrow:disabled{ opacity:.35; cursor:not-allowed; transform:none; }
+  .prova-arrow svg{ width:16px; height:16px; }
+  .prova-dots{ display:flex; gap:8px; }
+  .prova-dot{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--border); border:none; cursor:pointer; padding:0;
+    transition:background .25s ease, width .25s ease;
+  }
+  .prova-dot.active{ background:var(--accent); width:24px; border-radius:4px; }
+
+  .prova-foot{
+    margin-top:24px; text-align:center; font-size:.88rem; color:var(--muted);
+    max-width:48ch; margin-left:auto; margin-right:auto;
+  }
+
+  /* reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* =================================================
+     RESPONSIVIDADE — ajustes finos por viewport
+     ================================================= */
+
+  /* MOBILE base (até 480px) — pequenos refinamentos */
+  @media (max-width:480px){
+    .wrap{ padding:0 20px; }
+    .hero{ padding:56px 0 48px; }
+    .sec{ padding:48px 0; }
+    .sec-title{ font-size:1.7rem; }
+    .hero-sub{ font-size:1rem; }
+    .hero-context{ font-size:.9rem; }
+    .hero-cta{ flex-direction:column; align-items:stretch; gap:10px; margin-top:28px; }
+    .hero-cta .btn{ justify-content:center; width:100%; }
+    .btn{ padding:14px 24px; font-size:.92rem; }
+    .prose p{ font-size:1rem; }
+    .prose p.lead{ font-size:1.08rem; }
+
+    /* Contraste em telas pequenas — fonte e padding reduzidos */
+    .contraste-cell{ font-size:.82rem; padding:12px 12px; }
+    .contraste-row.head .contraste-cell{ font-size:10px; letter-spacing:.1em; }
+
+    /* Dores — padding reduzido */
+    .dor{ padding:22px 22px 22px 26px; }
+    .dor h3{ font-size:1.1rem; }
+    .dor p{ font-size:.92rem; }
+
+    /* Critérios */
+    .criterio p{ font-size:1rem; }
+
+    /* Timeline */
+    .tl-block{ padding-left:52px; margin-bottom:32px; }
+    .tl-title{ font-size:1.15rem; }
+
+    /* Especialista — texto compacto */
+    .esp-text h2.sec-title{ font-size:1.55rem; }
+    .esp-text .prose p{ font-size:.95rem; }
+    .esp-text .prose .quote{ font-size:1rem; padding-left:14px; }
+
+    /* Entregáveis */
+    .leva{ padding:30px 22px; }
+    .leva-head h3{ font-size:1.3rem; }
+    .leva-item .leva-title{ font-size:.92rem; }
+    .leva-item .leva-desc{ font-size:.82rem; }
+
+    /* Equipe note */
+    .equipe-note{ padding:16px 18px; font-size:.92rem; }
+
+    /* Prova social — cards e fonte */
+    .prova-card{ flex:0 0 92%; }
+    .prova-photo .prova-name-overlay .name{ font-size:1.05rem; }
+    .prova-quote{ font-size:.94rem; }
+    .prova-controls{ gap:14px; }
+    .prova-arrow{ width:38px; height:38px; }
+
+    /* Oferta */
+    .oferta{ padding:56px 0 48px; }
+    .oferta-card{ padding:32px 22px; }
+    .oferta-card h3{ font-size:1.35rem; }
+    .oferta-card p{ font-size:.95rem; }
+    .form input{ padding:14px 16px; font-size:.92rem; }
+
+    /* FAQ */
+    .faq-q{ padding:18px 18px; font-size:.95rem; }
+    .faq-a p{ padding:0 18px 18px; font-size:.9rem; }
+
+    /* Footer */
+    footer{ padding:44px 0 36px; }
+    footer .fmanifesto{ font-size:.95rem; }
+  }
+
+  /* CELULAR MUITO PEQUENO (até 360px) — última camada de segurança */
+  @media (max-width:360px){
+    .wrap{ padding:0 16px; }
+    .sec-title{ font-size:1.55rem; }
+    .gooey{ font-size:1.85rem; }
+    .contraste-cell{ font-size:.76rem; padding:10px 10px; }
+    .contraste-row.head .contraste-cell{ font-size:9.5px; }
+    .eyebrow{ font-size:10px; padding:5px 12px; }
+  }
+
+  /* TABLET (481px – 759px) — empilhamento ainda ativo, mas com mais respiro */
+  @media (min-width:481px) and (max-width:759px){
+    .wrap{ padding:0 28px; }
+    .hero-cta{ gap:12px; }
+    .esp-grid{ gap:32px; }
+    .esp-photo{ max-width:380px; margin:0 auto; }
+  }
+
+  /* DESKTOP (760px+) — confort polishing */
+  @media (min-width:760px){
+    .hero{ padding:96px 0 80px; }
+    .sec{ padding:80px 0; }
+    .oferta{ padding:96px 0 80px; }
+  }
+
+  /* DESKTOP LARGE (1100px+) — wrap maior pra prova e contraste respirarem */
+  @media (min-width:1100px){
+    .prova{ max-width:1100px; }
+  }
+
+  /* PREVENÇÃO de scroll horizontal em qualquer largura */
+  html, body{ overflow-x:hidden; max-width:100%; }
+  img, svg{ max-width:100%; }
+
+  /* MELHOR TAP TARGET em mobile (acessibilidade) */
+  @media (hover:none){
+    .btn, .faq-q, .prova-arrow, .prova-dot{ min-height:44px; }
+    .prova-dot{ min-width:14px; }
+  }
+
+  /* SUAVIZAÇÃO em iOS Safari — evita "bounce" estranho */
+  body{ -webkit-overflow-scrolling:touch; }
+
+</style>
+</head>
+<body class="vignette">
+
+<!-- SVG filter for gooey morph -->
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+  <defs>
+    <filter id="threshold">
+      <feColorMatrix in="SourceGraphic" type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 255 -140" />
+    </filter>
+  </defs>
+</svg>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero wrap">
+    <span class="eyebrow"><span class="dot pulse"></span>Estratégia Humanizada</span>
+
+    <div class="hero-morph">
+      <div class="gooey-stage">
+        <span id="gooey1" class="gooey"></span>
+        <span id="gooey2" class="gooey"></span>
+      </div>
+    </div>
+
+    <div class="divider">
+      <span class="line l1"></span>
+      <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="6"/></svg>
+      <span class="line l2"></span>
+    </div>
+
+    <p class="hero-sub">Negócio sério se constrói. E construção começa por um dia de fundação.</p>
+
+    <p class="hero-context">
+      Um dia inteiro comigo, das 9h às 19h, pra extrair quem você é e assentar a base do seu posicionamento.
+      Não é dica de conteúdo. É o marco zero do seu negócio nas redes.
+    </p>
+
+    <div class="hero-cta">
+      <a href="#captura" class="btn btn-primary">
+        Quero reservar meu Day One
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="#o-dia" class="btn btn-ghost">Ver como funciona o dia</a>
+    </div>
+  </section>
+
+  <!-- ============ VSL — formato Reels ============ -->
+  <section class="vsl-section wrap" id="vsl">
+    <div class="vsl-wrap reveal">
+      <div class="vsl-frame">
+        <span class="vsl-corner tl"></span>
+        <span class="vsl-corner br"></span>
+
+        <!-- TROCAR: insira seu vídeo aqui. Exemplos abaixo:
+             <video src="assets/vsl.mp4" controls playsinline poster="assets/vsl-poster.jpg"></video>
+             <iframe src="https://www.youtube.com/embed/SEU_ID?rel=0" allowfullscreen></iframe>
+             <iframe src="https://player.vimeo.com/video/SEU_ID" allowfullscreen></iframe>
+        -->
+        <div class="vsl-placeholder" id="vslPlaceholder">
+          <span class="tag">Day One · em 60 segundos</span>
+          <button class="vsl-play" aria-label="Reproduzir vídeo" onclick="playVSL()">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5z"/></svg>
+          </button>
+          <p class="hint">Por que um dia inteiro destrava o que meses de tentativa não conseguiram.</p>
+        </div>
+      </div>
+
+      <div class="vsl-text">
+        <span class="eyebrow">Assista antes de decidir</span>
+        <h2>O método em <span class="gold">um minuto</span>.</h2>
+        <p>Se a página é um manifesto, esse vídeo é a versão curta. Mostro em 60 segundos como o Day One inverte a ordem do que o mercado faz e por que isso muda o resultado.</p>
+        <p>Recomendo assistir antes de seguir lendo. Quem entende a inversão, lê o resto com outros olhos.</p>
+        <div class="vsl-meta"><span class="dot"></span>1 minuto · Sem cortes · Sem roteiro</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROBLEMA (passo 1) ============ -->
+  <section class="sec wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">O ponto cego</span>
+      <h2 class="sec-title">Você não está postando errado.<br><span class="gold">Você está construindo sem fundação.</span></h2>
+    </div>
+    <div class="prose reveal">
+      <p class="lead">Seu negócio funciona. Você atende, entrega, fatura. A operação está de pé há anos.</p>
+      <p>Mas a sua presença digital nunca representou o tamanho do que você construiu. Cada peça de conteúdo sai como um tijolo solto: um Reel hoje, um carrossel daqui a duas semanas, um post quando dá tempo. Tudo empilhado, nada assentado.</p>
+      <p>E não é por falta de tentar. É porque <strong>ninguém nunca parou um dia inteiro pra extrair quem você é antes de mandar você produzir.</strong> Você foi direto pro formato. Pulou a fundação.</p>
+    </div>
+  </section>
+
+  <!-- ============ POR QUE RESOLVER + 3 DORES (passo 2) ============ -->
+  <section class="sec wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">As 3 camadas</span>
+      <h2 class="sec-title">A dor que você fala<br>não é <span class="gold">a dor que te trava</span></h2>
+    </div>
+    <div class="prose reveal" style="margin-bottom:36px;">
+      <p>O mercado trata dor como bloco único. Mas existem três camadas, e a maioria dos empreendedores só verbaliza a primeira. As outras duas é que decidem se você vai construir uma marca ou seguir empilhando tijolo solto.</p>
+    </div>
+
+    <div class="dores">
+      <div class="dor dor-1 reveal">
+        <div class="dor-tag">Vitrine <span class="dor-depth">o que você fala em voz alta</span></div>
+        <h3>"Minha presença digital não representa meu negócio."</h3>
+        <p>É a camada de superfície. A que você coloca na vitrine quando alguém pergunta. Real, mas não é o que te paralisa.</p>
+      </div>
+
+      <div class="dor dor-2 reveal">
+        <div class="dor-tag">Bastidor <span class="dor-depth">o que você sente e não diz</span></div>
+        <h3>"Eu sei que tenho algo de diferente. Só não consigo nomear."</h3>
+        <p class="quote">Você muda o posicionamento a cada três meses. Copia quem está vendendo bem e mesmo assim soa igual a todo mundo. No fundo, você sente que tem um diferencial, mas ele continua invisível, inclusive pra você.</p>
+      </div>
+
+      <div class="dor dor-3 reveal">
+        <div class="dor-tag">Porão <span class="dor-depth">o que você quase não admite</span></div>
+        <h3>"Talvez rede social não seja pro meu tipo de negócio."</h3>
+        <p class="quote">A camada que quase ninguém nomeia sozinho: o medo de que você não tenha o que mostrar. De que a sua história não seja "de conteúdo". De que, exposto, o tamanho real do que você construiu apareça menor do que é. É aqui que a decisão de construir de verdade acontece.</p>
+      </div>
+    </div>
+    <p class="dores-note">Você reconheceu a terceira camada agora? Esse reconhecimento é o método funcionando. Ele só começa quando alguém desce até o porão com você.</p>
+  </section>
+
+  <!-- ============ SOLUÇÃO IDEAL — critérios (passo 3) ============ -->
+  <section class="sec wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">A régua certa</span>
+      <h2 class="sec-title">O que um dia de fundação<br><span class="gold">precisaria ter</span></h2>
+    </div>
+    <div class="prose reveal" style="margin-bottom:32px;">
+      <p>Antes de você olhar pra qualquer solução, vale travar os critérios. Um dia que assenta a base de verdade tem que cumprir quatro coisas:</p>
+    </div>
+    <div class="criterios">
+      <div class="criterio reveal">
+        <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <p><strong>Sair de dentro de você</strong>, não de um template. O conteúdo que vende nasce de quem você é. Não de fórmula copiada de quem vende bem.</p>
+      </div>
+      <div class="criterio reveal">
+        <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <p><strong>Ser método, não conselho.</strong> "Seja autêntico" é conselho. Te deixa sozinho. Você precisa de um processo de extração que tire de dentro o que você não enxerga sozinho.</p>
+      </div>
+      <div class="criterio reveal">
+        <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <p><strong>Servir o seu negócio específico.</strong> A mesma fórmula não serve pro nutricionista, pro advogado e pra confeiteira. O método é fixo, mas a saída tem que ser única.</p>
+      </div>
+      <div class="criterio reveal">
+        <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <p><strong>Poder ser partilhado com sua equipe.</strong> Se quem produz com você não fala a mesma língua, a base se perde. A fundação tem que caber em mais de uma cabeça.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BUSCA — invalida alternativas (passo 4) + CONTRASTE ============ -->
+  <section class="sec wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Por que o que existe não basta</span>
+      <h2 class="sec-title">O mercado entrega<br><span class="gold">o oposto da régua</span></h2>
+    </div>
+    <div class="prose reveal" style="margin-bottom:36px;">
+      <p>Curso gravado te deixa assistindo sozinho, sem extração. Template ignora o seu negócio. Agência executa sem entender quem você é. Tudo começa pelo formato. E formato sem fundação é tijolo solto com acabamento bonito.</p>
+      <p>A diferença não é de técnica. É de <span class="gold">ordem</span>.</p>
+    </div>
+
+    <div class="contraste reveal">
+      <div class="contraste-row head">
+        <div class="contraste-cell old">Estratégia digital tradicional</div>
+        <div class="contraste-cell new">Estratégia Humanizada</div>
+      </div>
+      <div class="contraste-row">
+        <div class="contraste-cell old">Começa pelo formato.</div>
+        <div class="contraste-cell new">Começa pela pessoa.</div>
+      </div>
+      <div class="contraste-row">
+        <div class="contraste-cell old">Copia o que está dando certo.</div>
+        <div class="contraste-cell new">Extrai o que já deu certo na sua vida.</div>
+      </div>
+      <div class="contraste-row">
+        <div class="contraste-cell old">Trata autenticidade como conselho.</div>
+        <div class="contraste-cell new">Trata autenticidade como método de extração.</div>
+      </div>
+      <div class="contraste-row">
+        <div class="contraste-cell old">Conteúdo feito pro algoritmo.</div>
+        <div class="contraste-cell new">Conteúdo feito pra pessoas. O foco é vender, não viralizar.</div>
+      </div>
+      <div class="contraste-row">
+        <div class="contraste-cell old">Fórmula igual pra todo mundo.</div>
+        <div class="contraste-cell new">Método fixo, conteúdo único. Porque sai de dentro de você.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VIRADA + INVENÇÃO (passos 5,6,7) ============ -->
+  <section class="sec wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">A inversão</span>
+      <h2 class="sec-title">E se faltasse<br><span class="gold">só um dia?</span></h2>
+    </div>
+    <div class="prose reveal">
+      <p>A estagnação não é dramática. É um negócio bom, de anos, com uma presença digital que nunca chegou perto do tamanho real. Você não está no fundo do poço. Você está num platô. E platô cansa de um jeito diferente.</p>
+      <p>A virada veio de uma pergunta simples: e se o problema nunca foi a técnica, mas a <strong>ordem</strong>? E se, antes de produzir qualquer peça, faltasse um dia inteiro pra extrair quem você é e assentar a base?</p>
+      <p>É daí que nasce a <span class="gold">Estratégia Humanizada</span>: pessoa primeiro, plataforma depois. Existem 20% em você que aparecem em tudo que você faz e dá certo, e que você não consegue nomear sozinho. <strong>Esses 20% precisam estar em todo conteúdo seu.</strong> O método extrai. Você nunca mais produz no escuro.</p>
+    </div>
+  </section>
+
+  <!-- ============ ESPECIALISTA — quem conduz ============ -->
+  <section class="sec wrap" id="especialista">
+    <div class="especialista">
+      <div class="esp-grid">
+        <div class="esp-photo reveal">
+          <img src="assets/thiago.png" alt="Thiago Santos — Estratégia Humanizada" />
+          <span class="esp-frame-line tl"></span>
+          <span class="esp-frame-line br"></span>
+          <span class="esp-tag"><span class="dot"></span>Day One · Conduzido por</span>
+        </div>
+
+        <div class="esp-text reveal">
+          <span class="eyebrow">Quem conduz o Day One</span>
+          <h2 class="sec-title">Não sou estrategista de palco.<br><span class="gold">Sou de bastidor.</span></h2>
+
+          <div class="prose">
+            <p>Sou Thiago Santos. Há mais de 6 anos sentando ao lado de empreendedores pra extrair o que eles têm de mais singular e transformar isso em presença digital que vende, sem fórmula pronta.</p>
+
+            <p class="quote">"O método de extração que aplico no Day One não foi desenhado em curso. Nasceu de anos sentando com empreendedores reais e percebendo que o que faltava nunca era técnica. Era ordem."</p>
+
+            <p>Não trabalho com manada nem com agenda lotada. O Day One existe porque eu preferi atender pouca gente, fundo, do que muita gente, raso. Quando você reserva o seu, é comigo que você senta. Das 9h às 19h. Sem intermediário, sem time, sem roteiro genérico.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ O DIA — timeline (passos 9,10) ============ -->
+  <section class="sec wrap" id="o-dia">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Day One · 9h às 19h</span>
+      <h2 class="sec-title">Um dia inteiro de<br><span class="gold">imersão no seu negócio</span></h2>
+    </div>
+    <div class="prose reveal" style="margin-bottom:40px;">
+      <p>Nada de palestra ou mentoria pra você assistir. É um dia de trabalho a quatro mãos, em que a gente percorre as 15 fases do método aplicadas direto no seu negócio. Exige foco o dia inteiro, porque a extração só acontece no fundo.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-block reveal">
+        <div class="tl-dot">1</div>
+        <div class="tl-time">Manhã · Extração</div>
+        <div class="tl-title">A gente olha pra você antes de olhar pro digital</div>
+        <div class="tl-desc">Escuta da vida toda, não só do negócio. Anoto os padrões que se repetem em tudo que você fez e deu certo. No fim da manhã, seus 20% Invisíveis estão nomeados, algo que você nunca tinha visto sozinho, porque ninguém vê o que faz por padrão.</div>
+      </div>
+      <div class="tl-block reveal">
+        <div class="tl-dot">2</div>
+        <div class="tl-time">Tarde · Construção</div>
+        <div class="tl-title">A gente transforma o que extraiu em sistema</div>
+        <div class="tl-desc">Persona Pública Humanizada, público-alvo com as palavras dele, as 3 Dores mapeadas (Vitrine, Bastidor, Porão), o Funil que ancora cada dor no estágio certo, a Estrutura fixa de conteúdo e os formatos definidos com função e frequência.</div>
+      </div>
+      <div class="tl-block reveal">
+        <div class="tl-dot">3</div>
+        <div class="tl-time">Fim do dia · Entrega</div>
+        <div class="tl-title">Você sai com o sistema rodando, não com tarefa de casa</div>
+        <div class="tl-desc">Documento consolidado, 10 conteúdos prontos pra gravar, a Trilha de Produtos desenhada (low, médio, high), um agente no Claude com o seu DNA e as Skills de humanização instaladas. Você termina o dia com base assentada e meses de conteúdo destravados.</div>
+      </div>
+    </div>
+
+    <!-- entregáveis -->
+    <div class="leva reveal">
+      <div class="leva-head">
+        <h3>O que você leva embora</h3>
+        <p>Tudo isso sai assentado em um único dia</p>
+      </div>
+      <div class="leva-grid">
+        <div class="leva-item">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div class="leva-text">
+            <span class="leva-title">Seus 20% Invisíveis nomeados</span>
+            <span class="leva-desc">Os padrões que se repetem em tudo que você faz e dá certo, traduzidos em palavras. O que só é seu, finalmente nomeado.</span>
+          </div>
+        </div>
+        <div class="leva-item">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div class="leva-text">
+            <span class="leva-title">Persona Pública Humanizada</span>
+            <span class="leva-desc">A versão sua que vai pro digital. Não é personagem, é destilação: o que mostrar, o que reservar, em que tom falar.</span>
+          </div>
+        </div>
+        <div class="leva-item">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div class="leva-text">
+            <span class="leva-title">Público-alvo com a linguagem real dele</span>
+            <span class="leva-desc">Não é avatar genérico. É quem ele é de verdade, o que ele diz com as próprias palavras e onde ele está agora.</span>
+          </div>
+        </div>
+        <div class="leva-item">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div class="leva-text">
+            <span class="leva-title">As 3 Dores Invisíveis mapeadas</span>
+            <span class="leva-desc">Vitrine, Bastidor e Porão. As três camadas de dor do seu cliente organizadas em ordem de profundidade.</span>
+          </div>
+        </div>
+        <div class="leva-item">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div class="leva-text">
+            <span class="leva-title">Funil das 3 Dores desenhado</span>
+            <span class="leva-desc">Cada dor ancorada no estágio certo. Conteúdo de topo, meio e fundo com função clara, sem misturar mensagem.</span>
+          </div>
+        </div>
+        <div class="leva-item">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div class="leva-text">
+            <span class="leva-title">Estrutura fixa de conteúdo</span>
+            <span class="leva-desc">A arquitetura que se repete em todo conteúdo seu. Onde entra o gancho, a virada, o argumento e o convite.</span>
+          </div>
+        </div>
+        <div class="leva-item">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div class="leva-text">
+            <span class="leva-title">Matriz de formatos com função e frequência</span>
+            <span class="leva-desc">Reel, Carrossel, Story, Live: qual serve pra quê, quantas vezes por semana, em que ordem. Calendário pronto.</span>
+          </div>
+        </div>
+        <div class="leva-item">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div class="leva-text">
+            <span class="leva-title">Documento consolidado oficial</span>
+            <span class="leva-desc">Toda a fundação reunida num único arquivo. A base assentada por escrito, pronta pra ser partilhada com sua equipe.</span>
+          </div>
+        </div>
+        <div class="leva-item">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div class="leva-text">
+            <span class="leva-title">10 conteúdos prontos pra gravar</span>
+            <span class="leva-desc">Pautas estruturadas, com gancho, corpo e CTA. Você sai do dia com material pra duas semanas de postagem.</span>
+          </div>
+        </div>
+        <div class="leva-item">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div class="leva-text">
+            <span class="leva-title">Trilha de Produtos desenhada</span>
+            <span class="leva-desc">Sua oferta organizada em escada: produto de entrada, produto médio e produto premium. Quem entra por onde.</span>
+          </div>
+        </div>
+        <div class="leva-item">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div class="leva-text">
+            <span class="leva-title">Agente no Claude com o seu DNA</span>
+            <span class="leva-desc">Uma IA pessoal treinada com tudo que extraímos. Pra produzir mantendo seu tom, sua estrutura, seu repertório.</span>
+          </div>
+        </div>
+        <div class="leva-item">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div class="leva-text">
+            <span class="leva-title">Skills de humanização instaladas</span>
+            <span class="leva-desc">Instruções que tiram o "cheiro de IA" de qualquer texto. Detector e corretor de linguagem genérica, embutidos.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="equipe-note reveal">
+      Tem uma equipe que produz com você? <strong>Pode trazer junto.</strong> Quando o time vive o Day One com você, todo mundo sai falando a mesma língua, e a base para de morar só na sua cabeça.
+    </div>
+  </section>
+
+  <!-- ============ PROVA SOCIAL — quem já confiou ============ -->
+  <section class="sec wrap" id="prova">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Antes de você</span>
+      <h2 class="sec-title">Quem já <span class="gold">confiou</span></h2>
+    </div>
+
+    <div class="prova reveal">
+      <div class="prova-viewport">
+        <div class="prova-track" id="provaTrack">
+
+          <article class="prova-card">
+            <div class="prova-photo">
+              <img src="assets/fabiana-claudino.png" alt="Fabiana Claudino" />
+              <span class="prova-tag">Day One</span>
+              <div class="prova-name-overlay">
+                <div class="name">Fabiana Claudino</div>
+                <div class="seg">Bicampeã Olímpica · Vôlei</div>
+              </div>
+            </div>
+            <div class="prova-body">
+              <span class="mark">“</span>
+              <p class="prova-quote">Passei a vida inteira sendo treinada pra performance. O Day One foi a primeira vez que alguém sentou pra entender quem eu sou fora da quadra. Saí com clareza do que eu quero comunicar.</p>
+            </div>
+          </article>
+
+          <article class="prova-card">
+            <div class="prova-photo">
+              <img src="assets/felipe-rodrigues.png" alt="Felipe Rodrigues" />
+              <span class="prova-tag">Day One</span>
+              <div class="prova-name-overlay">
+                <div class="name">Felipe Rodrigues</div>
+                <div class="seg">Referência Nacional em Licitações</div>
+              </div>
+            </div>
+            <div class="prova-body">
+              <span class="mark">“</span>
+              <p class="prova-quote">Sou advogado, vivo de credibilidade. Mas no digital eu soava igual a todo mundo. O Thiago achou os meus 20% num dia. Hoje meu conteúdo finalmente representa o tamanho do escritório.</p>
+            </div>
+          </article>
+
+          <article class="prova-card">
+            <div class="prova-photo">
+              <img src="assets/yuri-abreu.png" alt="Yuri Abreu" />
+              <span class="prova-tag">Day One</span>
+              <div class="prova-name-overlay">
+                <div class="name">Yuri Abreu</div>
+                <div class="seg">CEO · Soldiers Nutrition</div>
+              </div>
+            </div>
+            <div class="prova-body">
+              <span class="mark">“</span>
+              <p class="prova-quote">Já trabalhei com muita gente boa nesse mercado. O Thiago é outro nível de entrega. É o tipo de cara que estuda seu negócio antes da reunião, chega com soluções na ponta da língua e não levanta da cadeira até ter resolvido. Raro encontrar quem se importa desse jeito.</p>
+            </div>
+          </article>
+
+          <article class="prova-card">
+            <div class="prova-photo">
+              <img src="assets/anna-maoli.png" alt="Anna Maoli" />
+              <span class="prova-tag">Day One</span>
+              <div class="prova-name-overlay">
+                <div class="name">Anna Maoli</div>
+                <div class="seg">Maior Treinadora Frequencial do Brasil</div>
+              </div>
+            </div>
+            <div class="prova-body">
+              <span class="mark">“</span>
+              <p class="prova-quote">Trabalho com energia, com o invisível. E justamente por isso o conteúdo é o lugar mais difícil de traduzir o que eu faço. O Day One foi a primeira metodologia que conseguiu colocar isso em palavras.</p>
+            </div>
+          </article>
+
+          <article class="prova-card">
+            <div class="prova-photo">
+              <img src="assets/eduarda-luvinesck.png" alt="Eduarda Luvinesck" />
+              <span class="prova-tag">Day One</span>
+              <div class="prova-name-overlay">
+                <div class="name">Eduarda Luvinesck</div>
+                <div class="seg">Nº1 em Lives no TikTok do Brasil</div>
+              </div>
+            </div>
+            <div class="prova-body">
+              <span class="mark">“</span>
+              <p class="prova-quote">Eu já vendia no ao vivo. O que faltava era estrutura pra fora da live, pra que tudo conversasse. O Day One assentou essa base. Hoje meu conteúdo gravado puxa quem assiste ao vivo, e vice-versa.</p>
+            </div>
+          </article>
+
+          <article class="prova-card">
+            <div class="prova-photo">
+              <img src="assets/edson-lines.png" alt="Edson Lines" />
+              <span class="prova-tag">Day One</span>
+              <div class="prova-name-overlay">
+                <div class="name">Edson Lines</div>
+                <div class="seg">Empresário e Mentor</div>
+              </div>
+            </div>
+            <div class="prova-body">
+              <span class="mark">“</span>
+              <p class="prova-quote">Já fiz cursos, paguei agência, contratei consultor. Nenhum parou um dia inteiro pra extrair quem eu sou antes de mandar produzir. O Day One inverteu a ordem. Era exatamente o que faltava.</p>
+            </div>
+          </article>
+
+          <article class="prova-card">
+            <div class="prova-photo">
+              <img src="assets/grazi-fernandes.png" alt="Grazi Fernandes" />
+              <span class="prova-tag">Day One</span>
+              <div class="prova-name-overlay">
+                <div class="name">Grazi Fernandes</div>
+                <div class="seg">Nutricionista Campeã</div>
+              </div>
+            </div>
+            <div class="prova-body">
+              <span class="mark">“</span>
+              <p class="prova-quote">Eu já tinha resultado com clientes. Faltava traduzir isso pro digital sem soar igual a qualquer nutricionista. O Day One mostrou os 20% que só são meus. Mudou a forma como eu escrevo cada post.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="prova-controls">
+        <button class="prova-arrow" id="provaPrev" aria-label="Anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="prova-dots" id="provaDots"></div>
+        <button class="prova-arrow" id="provaNext" aria-label="Próximo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+      <p class="prova-foot">Day One é por agenda e atende poucas pessoas por mês. Cada nome aqui sentou comigo das 9h às 19h. Sem turma, sem grupo, sem audiência.</p>
+    </div>
+  </section>
+
+  <!-- ============ OFERTA / CAPTURA (passo 11) ============ -->
+  <section class="oferta wrap" id="captura">
+    <div class="reveal">
+      <span class="eyebrow"><span class="dot pulse"></span>Vagas limitadas por agenda</span>
+      <h2 class="sec-title" style="margin-top:16px;">Você pode seguir empilhando tijolo solto.<br><span class="gold">Ou reservar o dia da fundação.</span></h2>
+    </div>
+    <div class="prose reveal">
+      <p>Dá pra passar mais um ano tentando montar isso sozinho, no escuro, peça por peça. Ou dá pra reservar um dia, sentar comigo das 9h às 19h, e sair com a base inteira assentada.</p>
+    </div>
+
+    <div class="oferta-card reveal">
+      <div class="small">Day One · Estratégia Humanizada</div>
+      <h3>Entre na lista de espera</h3>
+      <p>O Day One é por agenda e atende poucas pessoas por mês. Deixe seu contato que eu retorno com as datas disponíveis e os detalhes pra reservar o seu.</p>
+      <form class="form" onsubmit="return handleSubmit(event)">
+        <input type="text" name="nome" placeholder="Seu nome" required />
+        <input type="email" name="email" placeholder="Seu melhor e-mail" required />
+        <input type="tel" name="whatsapp" placeholder="WhatsApp com DDD" required />
+        <button type="submit" class="btn btn-primary">
+          Quero meu Day One
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </form>
+      <p class="form-note" id="formNote">Sem compromisso. Eu retorno pra entender seu negócio antes de qualquer coisa.</p>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="sec wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Antes de reservar</span>
+      <h2 class="sec-title">Perguntas <span class="gold">honestas</span></h2>
+    </div>
+    <div class="faq">
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">Preciso já estar vendendo nas redes pra fazer o Day One? <span class="plus">+</span></button>
+        <div class="faq-a"><p>O Day One é pra quem já tem um negócio funcionando, fature ele há anos ou esteja só agora começando a estruturar a presença dele nas redes. O que importa é existir um negócio real por baixo. A extração parte do que você já construiu, então precisa ter o que extrair.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">Vou sair com resultado no mesmo dia? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Você sai com a base assentada e 10 conteúdos prontos pra gravar. Isso é entregável, não promessa. Mas o Day One não vende resultado rápido. Ele entrega fundação. Resultado é o que você constrói em cima dela depois, com sistema, não com sorte de algoritmo.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">Posso levar minha equipe? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Pode, e é recomendado se você tem um time que produz com você. Quando a equipe vive o dia junto, todo mundo sai com o mesmo DNA e a base para de depender só de você. Me avise no contato que ajusto o formato.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">Por que um dia inteiro e não algumas reuniões? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Porque extração não acontece em pedaços. O dia inteiro existe pra entrar fundo no seu negócio e sair com tudo conectado de uma vez. Quebrar em reuniões esfria o processo e quebra a sequência das 15 fases.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="wrap">
+    <div class="fline"></div>
+    <p class="fmanifesto">Estratégia Humanizada começa por quem você é. Depois pensa em conteúdo.</p>
+    <p class="fsig">© <span id="year"></span> <span class="name">Thiago Santos</span> · Black.IA · Casal Mídias</p>
+  </footer>
+
+</main>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ----- gooey morph: alterna nome do produto ----- */
+  (function(){
+    const t1 = document.getElementById('gooey1');
+    const t2 = document.getElementById('gooey2');
+    if(!t1 || !t2) return;
+    const texts = [
+      'Day <span class="gold">One</span>',
+      'Estratégia <span class="gold">Humanizada</span>'
+    ];
+    const morphTime = 1.2, cooldownTime = 1.6;
+    let textIndex = texts.length - 1;
+    let time = new Date(), morph = 0, cooldown = cooldownTime;
+    t1.innerHTML = texts[textIndex % texts.length];
+    t2.innerHTML = texts[(textIndex + 1) % texts.length];
+    function setMorph(f){
+      t2.style.filter = `blur(${Math.min(8/f - 8, 100)}px)`;
+      t2.style.opacity = `${Math.pow(f, .4) * 100}%`;
+      f = 1 - f;
+      t1.style.filter = `blur(${Math.min(8/f - 8, 100)}px)`;
+      t1.style.opacity = `${Math.pow(f, .4) * 100}%`;
+    }
+    function doCooldown(){ morph = 0; t2.style.filter=''; t2.style.opacity='100%'; t1.style.filter=''; t1.style.opacity='0%'; }
+    function doMorph(){ morph -= cooldown; cooldown = 0; let f = morph / morphTime; if(f > 1){ cooldown = cooldownTime; f = 1; } setMorph(f); }
+    function animate(){
+      requestAnimationFrame(animate);
+      const now = new Date(); const inc = cooldown > 0; const dt = (now - time)/1000; time = now; cooldown -= dt;
+      if(cooldown <= 0){ if(inc){ textIndex = (textIndex+1) % texts.length; t1.innerHTML = texts[textIndex % texts.length]; t2.innerHTML = texts[(textIndex+1) % texts.length]; } doMorph(); }
+      else { doCooldown(); }
+    }
+    animate();
+  })();
+
+  /* ----- reveal on scroll ----- */
+  (function(){
+    const els = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){ els.forEach(e=>e.classList.add('in')); return; }
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold:.12 });
+    els.forEach(e=>io.observe(e));
+  })();
+
+  /* ----- VSL player ----- */
+  function playVSL(){
+    const ph = document.getElementById('vslPlaceholder');
+    if(!ph) return;
+    const v = document.querySelector('.vsl-frame video, .vsl-frame iframe');
+    if(v){
+      ph.style.display = 'none';
+      if(v.tagName === 'VIDEO'){ v.play(); }
+      else { v.src = v.src + (v.src.includes('?') ? '&' : '?') + 'autoplay=1'; }
+    } else {
+      // sem vídeo configurado ainda — feedback visual
+      ph.querySelector('.hint').textContent = 'Em breve — vídeo será inserido aqui.';
+      ph.querySelector('.hint').style.color = 'var(--accent)';
+    }
+  }
+
+  /* ----- carrossel de prova social ----- */
+  (function(){
+    const track = document.getElementById('provaTrack');
+    const prev  = document.getElementById('provaPrev');
+    const next  = document.getElementById('provaNext');
+    const dotsC = document.getElementById('provaDots');
+    if(!track || !prev || !next || !dotsC) return;
+
+    const cards = Array.from(track.children);
+    let current = 0;
+    let autoplay;
+
+    function visibleCount(){
+      const w = window.innerWidth;
+      if(w >= 1000) return 3;
+      if(w >= 680)  return 2;
+      return 1;
+    }
+    function pages(){
+      return Math.max(1, cards.length - visibleCount() + 1);
+    }
+    function renderDots(){
+      dotsC.innerHTML = '';
+      const total = pages();
+      for(let i=0;i<total;i++){
+        const b = document.createElement('button');
+        b.className = 'prova-dot' + (i===current ? ' active' : '');
+        b.setAttribute('aria-label','Slide '+(i+1));
+        b.addEventListener('click', ()=> go(i, true));
+        dotsC.appendChild(b);
+      }
+    }
+    function updateDots(){
+      Array.from(dotsC.children).forEach((d,i)=> d.classList.toggle('active', i===current));
+    }
+    function go(i, user){
+      const total = pages();
+      current = (i + total) % total;
+      const card = cards[current];
+      if(card){
+        const left = card.offsetLeft - track.offsetLeft - 6;
+        track.scrollTo({ left, behavior:'smooth' });
+      }
+      updateDots();
+      if(user) restartAuto();
+    }
+    function startAuto(){ autoplay = setInterval(()=> go(current+1, false), 6000); }
+    function stopAuto(){ if(autoplay){ clearInterval(autoplay); autoplay = null; } }
+    function restartAuto(){ stopAuto(); startAuto(); }
+
+    prev.addEventListener('click', ()=> go(current-1, true));
+    next.addEventListener('click', ()=> go(current+1, true));
+
+    // sync com scroll manual (mobile swipe)
+    let scrollTimer;
+    track.addEventListener('scroll', ()=>{
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(()=>{
+        let closest = 0, min = Infinity;
+        cards.forEach((c,i)=>{
+          const d = Math.abs((c.offsetLeft - track.offsetLeft) - track.scrollLeft);
+          if(d < min){ min = d; closest = i; }
+        });
+        if(closest !== current){ current = Math.min(closest, pages()-1); updateDots(); }
+      }, 120);
+    });
+
+    track.addEventListener('mouseenter', stopAuto);
+    track.addEventListener('mouseleave', startAuto);
+
+    window.addEventListener('resize', ()=>{ renderDots(); go(0, false); });
+
+    renderDots();
+    startAuto();
+  })();
+
+  /* ----- faq accordion ----- */
+  function toggleFaq(btn){
+    const item = btn.closest('.faq-item');
+    item.classList.toggle('open');
+  }
+
+  /* ----- form (placeholder — conectar no Code) ----- */
+  function handleSubmit(e){
+    e.preventDefault();
+    document.getElementById('formNote').textContent = 'Recebido. Em breve retorno com as datas. (Conectar este formulário à sua ferramenta de captura no deploy.)';
+    document.getElementById('formNote').style.color = 'var(--accent)';
+    e.target.reset();
+    return false;
+  }
+</script>
+</body>
+</html>
